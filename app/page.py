@@ -31,6 +31,10 @@ CSS = """
     box-sizing: border-box;
 }
 
+html {
+    background: var(--bg);
+}
+
 body {
     margin: 0;
     background: var(--bg);
@@ -63,6 +67,12 @@ h2 {
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--ink);
+}
+
+/* Company names */
+.head h2 {
+    color: #343B43 !important;
+    font-weight: 650;
 }
 
 a {
