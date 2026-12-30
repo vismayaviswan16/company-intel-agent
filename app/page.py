@@ -3,19 +3,28 @@ from html import escape as e
 
 CSS = """
 :root {
-    color-scheme: dark;
-    --bg: #101214;
-    --card: #191D20;
-    --ink: #F0F0EB;
-    --mute: #92999F;
-    --line: #2A3035;
-    --blue: #A5B5FF;
-    --fit: #4FC99F;
-    --no: #F08591;
-    --review: #E5B454;
-    --fit-bg: #16372E;
-    --no-bg: #3E252A;
-    --review-bg: #40351F;
+    color-scheme: light;
+
+    --bg: #F3F0E9;
+    --card: #FAF8F3;
+    --surface: #EAE6DE;
+
+    --ink: #343B43;
+    --mute: #85847D;
+    --line: #DED9CF;
+
+    --blue: #667D88;
+    --blue-hover: #536B76;
+
+    --score: #82969A;
+
+    --fit: #527B65;
+    --no: #A16D69;
+    --review: #927A4F;
+
+    --fit-bg: #E5EDE5;
+    --no-bg: #F1E6E2;
+    --review-bg: #F0EADD;
 }
 
 * {
@@ -47,21 +56,24 @@ h1 {
     font-size: 2.3rem;
     font-weight: 650;
     letter-spacing: -0.055em;
+    color: var(--ink);
 }
 
 h2 {
     font-size: 1.25rem;
     font-weight: 600;
-    color: #000000;
+    color: var(--ink);
 }
 
 a {
     color: var(--blue);
     text-decoration: none;
     overflow-wrap: anywhere;
+    font-weight: 600;
 }
 
 a:hover {
+    color: var(--blue-hover);
     text-decoration: underline;
 }
 
@@ -79,17 +91,18 @@ a:hover {
 
 button {
     font: 600 14px Inter, system-ui, sans-serif;
-    background: var(--ink);
-    color: #101214;
-    border: 1px solid var(--ink);
-    border-radius: 5px;
+    background: var(--blue);
+    color: #FFFFFF;
+    border: 1px solid var(--blue);
+    border-radius: 6px;
     padding: 11px 22px;
     cursor: pointer;
     transition: background .2s, transform .2s;
 }
 
 button:hover:not(:disabled) {
-    background: #D4D9E5;
+    background: var(--blue-hover);
+    border-color: var(--blue-hover);
     transform: translateY(-1px);
 }
 
@@ -107,14 +120,15 @@ article {
     background: var(--card);
     border: 1px solid var(--line);
     border-left: 3px solid var(--c);
-    border-radius: 7px;
+    border-radius: 9px;
     padding: 24px;
     margin: 18px 0;
+    box-shadow: 0 2px 8px rgba(52, 59, 67, 0.035);
     transition: border-color .2s;
 }
 
 article:hover {
-    border-color: #46515A;
+    border-color: #C9C3B8;
     border-left-color: var(--c);
 }
 
@@ -145,7 +159,7 @@ article:hover {
     color: var(--c);
     background: var(--status-bg);
     border: 1px solid transparent;
-    border-radius: 4px;
+    border-radius: 5px;
     padding: 4px 12px;
     font-size: 12px;
     font-weight: 700;
@@ -179,7 +193,19 @@ meter {
     width: 100%;
     height: 7px;
     margin-top: 8px;
-    accent-color: var(--c);
+    accent-color: var(--score);
+}
+
+.fit meter {
+    accent-color: var(--fit);
+}
+
+.no meter {
+    accent-color: var(--no);
+}
+
+.review meter {
+    accent-color: var(--review);
 }
 
 ul {
@@ -192,6 +218,7 @@ li {
     border-top: 1px solid var(--line);
     padding: 13px 0;
     overflow-wrap: anywhere;
+    color: var(--ink);
 }
 
 .tag {
@@ -204,12 +231,13 @@ li {
 }
 
 .ask {
-    background: #22282D;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 15px 17px;
     margin: 18px 0;
     font-size: 14px;
+    color: var(--ink);
 }
 
 .ask b {
@@ -220,12 +248,17 @@ details {
     border-top: 1px solid var(--line);
     padding-top: 15px;
     font-size: 13px;
+    color: var(--ink);
 }
 
 summary {
     cursor: pointer;
     color: var(--blue);
     font-weight: 600;
+}
+
+summary:hover {
+    color: var(--blue-hover);
 }
 
 @media (max-width: 600px) {
