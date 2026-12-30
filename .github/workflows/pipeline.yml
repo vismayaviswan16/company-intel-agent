@@ -6,4 +6,5 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS --retry 5 --retry-all-errors --max-time 120 -X POST "${{ secrets.APP_URL }}/run" -H "x-token: ${{ secrets.RUN_TOKEN }}"
+      - run: |
+          curl -fsS --retry 5 --retry-all-errors --max-time 120 -X POST "${{ secrets.APP_URL }}/run" -H "x-token: ${{ secrets.RUN_TOKEN }}"
