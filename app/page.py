@@ -311,7 +311,7 @@ def card(name, v, signals):
         "Not a fit": "no"
     }.get(v.get("fit"), "review")
 
-        claims = "".join(
+    claims = "".join(
         f"<li><div class='tag'>{e(c['support'])} · from {e(', '.join(c['signal_ids']) or 'no source')}</div>{e(c['text'])}"
         f"<div class='mute'>Quote: “{e(c.get('quote', ''))}”"
         f"{'' if c['signal_ids'] else ' (unverified)'}</div></li>"
