@@ -9,6 +9,8 @@ from .page import render
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 lock = threading.Lock()
+class SiteUnreachable(Exception):
+    pass
 HEAD = ["company", "website", "status", "fit", "fit_score", "confidence",
         "evidence_quality", "claims", "follow_up", "row_id"]
 SCHEMA = """
@@ -79,7 +81,10 @@ def process(ws, row_id, name, website):
     if old:
         v = old[0]
     else:
-        signals = browse(url) + [news(name or domain, domain)]
+        signals = browse(url)
+        if not signals[0]["ok"]:  # raise, so the job retries and nothing is saved
+            raise SiteUnreachable(signals[0]["error"])
+        signals.append(news(name or domain, domain))
         state(row_id, "evaluating")
         v = verify(judge(name or domain, signals), signals)
         with db() as c:
