@@ -311,16 +311,11 @@ def card(name, v, signals):
         "Not a fit": "no"
     }.get(v.get("fit"), "review")
 
-    claims = "".join(
-        f"<li>"
-        f"<div class='tag'>"
-        f"{e(c.get('support', ''))} · "
-        f"from {e(', '.join(c.get('signal_ids', [])) or 'no source')}"
-        f"</div>"
-        f"{e(c.get('text', ''))}"
-        f"</li>"
-        for c in v.get("claims", [])
-    )
+        claims = "".join(
+        f"<li><div class='tag'>{e(c['support'])} · from {e(', '.join(c['signal_ids']) or 'no source')}</div>{e(c['text'])}"
+        f"<div class='mute'>Quote: “{e(c.get('quote', ''))}”"
+        f"{'' if c['signal_ids'] else ' (unverified)'}</div></li>"
+        for c in v.get("claims", []))
 
     sources = "".join(
         f"<li>"
