@@ -17,12 +17,19 @@ def is_public(url):
     except (OSError, ValueError):
         return False
 
+def flat(text):
+    """Ignore case, spacing and curly punctuation when matching quotes."""
+    text = text.translate(str.maketrans("\u2018\u2019\u201c\u201d", "''\"\""))
+    return " ".join(text.split()).casefold()
+
 def verify(v, signals):
     """Check each claim's citations; score evidence by distinct origins."""
     good = {s["id"]: s for s in signals if s["ok"]}
     cited = set()
     for c in v.get("claims", []):
-        c["signal_ids"] = [i for i in c.get("signal_ids", []) if i in good]
+        quote = flat(c.get("quote", ""))
+        c["signal_ids"] = [i for i in c.get("signal_ids", [])
+                           if i in good and len(quote) >= 15 and quote in flat(good[i]["text"])]
         if not c["signal_ids"]:
             c["support"] = "Not established"
         elif c["support"] != "Not established":
