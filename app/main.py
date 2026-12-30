@@ -90,7 +90,7 @@ def process(ws, row_id, name, website):
         with db() as c:
             c.execute("insert into verdicts(domain,name,signals,verdict) values(%s,%s,%s,%s)",
                       (domain, name, json.dumps(signals), json.dumps(v)))
-    claims = "\n".join(f'{x["support"]} {x["signal_ids"]}: {x["text"]}' for x in v["claims"])
+        claims = "\n".join(f'{x["support"]} {x["signal_ids"]}: {x["text"]} | quote: "{x.get("quote", "")}"' for x in v["claims"])
     write(ws, row_id, ["done", v["fit"], v["fit_score"], v["confidence"],
                        v["evidence_quality"], claims, v["follow_up"]])
     state(row_id, "completed")
