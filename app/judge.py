@@ -10,7 +10,8 @@ Use only the signals. Reason about what they imply, do not just summarise.
 Break the reasoning into separate claims, each with its own signal_ids and support status.
 A large headcount alone does not show a need for automation.
 fit_score is how well the company matches; confidence is how strongly evidence supports the verdict.
-Older news counts for less."""
+Older news counts for less.
+Never state anything the cited text does not say."""
 
 S = {"type": "STRING"}
 def obj(props):
@@ -23,7 +24,7 @@ SCHEMA = obj({
     "claims": {"type": "ARRAY", "items": obj({"text": S,
         "support": {"type": "STRING", "enum": ["Supported", "Partially supported", "Not established"]},
         "signal_ids": {"type": "ARRAY", "items": S}})},
-    "follow_up": S,
+    "follow_up": {"type": "STRING", "description": "One question ending in ? to ask the company, whose answer could change the verdict"},
 })
 
 def judge(name, signals):
