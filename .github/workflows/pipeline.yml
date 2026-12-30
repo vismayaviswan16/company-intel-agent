@@ -1,0 +1,9 @@
+name: Run pipeline
+on:
+  schedule: [{cron: "7,22,37,52 * * * *"}]
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --retry 5 --retry-all-errors --max-time 120 -X POST "${{ secrets.APP_URL }}/run" -H "x-token: ${{ secrets.RUN_TOKEN }}"

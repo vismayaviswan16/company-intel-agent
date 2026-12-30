@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+httpx
+gspread
+psycopg[binary]
+playwright==1.55.0
