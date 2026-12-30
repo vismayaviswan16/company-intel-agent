@@ -4,6 +4,9 @@ from fastapi import FastAPI, Header, HTTPException
 from .logic import normalise, is_public, verify
 from .signals import browse, news
 from .judge import judge
+import time
+from .page import render
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 lock = threading.Lock()
 HEAD = ["company", "website", "status", "fit", "fit_score", "confidence",
@@ -108,9 +111,25 @@ def work():
 
 app = FastAPI(title="Company Intelligence Agent")
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def home():
-    return {"status": "ok", "running": lock.locked(), "docs": "/docs"}
+    with db() as c:
+        c.execute(SCHEMA)
+        rows = c.execute("""select name,verdict,signals from (select distinct on (domain) *
+            from verdicts order by domain, id desc) t order by id desc limit 50""").fetchall()
+        failed = c.execute("select website,error,attempts from jobs where state='failed' limit 20").fetchall()
+    return render(rows, failed, lock.locked(), os.getenv("SHEET_ID", ""))
+
+last_click = 0.0
+
+@app.post("/run-now")
+def run_now():
+    global last_click
+    if time.time() - last_click > 120:  # public button, so limit how often it runs
+        last_click = time.time()
+        enqueue()
+        threading.Thread(target=work, daemon=True).start()
+    return RedirectResponse("/", status_code=303)
 
 @app.post("/run", status_code=202)
 def trigger(x_token: str = Header("")):
